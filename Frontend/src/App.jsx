@@ -1,164 +1,297 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from './assets/vite.svg'
-// import heroImg from './assets/hero.png'
-// import './App.css'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-// function App() {
-//   const [count, setCount] = useState(0)
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
 
-//   return (
-//     <>
-//       <section id="center">
-//         <div className="hero">
-//           <img src={heroImg} className="base" width="170" height="179" alt="" />
-//           <img src={reactLogo} className="framework" alt="React logo" />
-//           <img src={viteLogo} className="vite" alt="Vite logo" />
-//         </div>
-//         <div>
-//           <h1>Get started</h1>
-//           <p>
-//             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-//           </p>
-//         </div>
-//         <button
-//           type="button"
-//           className="counter"
-//           onClick={() => setCount((count) => count + 1)}
-//         >
-//           Count is {count}
-//         </button>
-//       </section>
+import Home from "./pages/Home";
+import Explore from "./pages/Explore";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Unauthorized from "./pages/Unauthorized";
 
-//       <div className="ticks"></div>
+import TravelerDashboard from "./pages/TravelerDashboard";
+import HostDashboard from "./pages/HostDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
 
-//       <section id="next-steps">
-//         <div id="docs">
-//           <svg className="icon" role="presentation" aria-hidden="true">
-//             <use href="/icons.svg#documentation-icon"></use>
-//           </svg>
-//           <h2>Documentation</h2>
-//           <p>Your questions, answered</p>
-//           <ul>
-//             <li>
-//               <a href="https://vite.dev/" target="_blank">
-//                 <img className="logo" src={viteLogo} alt="" />
-//                 Explore Vite
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://react.dev/" target="_blank">
-//                 <img className="button-icon" src={reactLogo} alt="" />
-//                 Learn more
-//               </a>
-//             </li>
-//           </ul>
-//         </div>
-//         <div id="social">
-//           <svg className="icon" role="presentation" aria-hidden="true">
-//             <use href="/icons.svg#social-icon"></use>
-//           </svg>
-//           <h2>Connect with us</h2>
-//           <p>Join the Vite community</p>
-//           <ul>
-//             <li>
-//               <a href="https://github.com/vitejs/vite" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#github-icon"></use>
-//                 </svg>
-//                 GitHub
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://chat.vite.dev/" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#discord-icon"></use>
-//                 </svg>
-//                 Discord
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://x.com/vite_js" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#x-icon"></use>
-//                 </svg>
-//                 X.com
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://bsky.app/profile/vite.dev" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#bluesky-icon"></use>
-//                 </svg>
-//                 Bluesky
-//               </a>
-//             </li>
-//           </ul>
-//         </div>
-//       </section>
+import AdminHomestays from "./pages/AdminHomestays";
+import AddHomestay from "./pages/AddHomestay";
+import HomestayDetails from "./pages/HomestayDetails";
 
-//       <div className="ticks"></div>
-//       <section id="spacer"></section>
-//     </>
-//   )
-// }
+// Traveler Pages
+import BookingConfirmation from "./pages/BookingConfirmation.jsx";
+import MyBookings from "./pages/MyBookings.jsx";
 
-// export default App
+// NEW HOST PAGE
+import HostBookings from "./pages/HostBookings.jsx";
 
 
+import TravelGuides from "./pages/TravelGuides.jsx";
+import TravelGuideDetails from "./pages/TravelGuideDetails.jsx";
 
-// function App() {
-//   return (
-//     <div className="flex items-center justify-center h-screen">
-//       <h1 className="text-4xl font-bold text-blue-600">
-//         Welcome to Atithi
-//       </h1>
-//     </div>
-//   );
-// }
+import AdminGuides from "./pages/AdminGuides.jsx";
 
+import SmartGuide from "./pages/SmartGuide.jsx";
+import PersonalizedGuide from "./pages/PersonalizedGuide.jsx";
 
-// export default App;
+import TravelAssistant from "./pages/TravelAssistant.jsx";
 
-
-import { useEffect, useState } from "react";
-import api from "./services/api";
+import AdminReviews from "./pages/AdminReviews.jsx";
 
 function App() {
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    api
-      .get("/health")
-      .then((res) => {
-        setMessage(res.data.message);
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  }, []);
-
   return (
-    <div>
-      <h1>Atithi</h1>
-      <h2>{message}</h2>
-    </div>
+    <BrowserRouter>
+      <Routes>
+
+        {/* ================= PUBLIC ROUTES ================= */}
+
+        <Route
+          path="/"
+          element={
+            <>
+              <Navbar />
+              <Home />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/explore"
+          element={
+            <>
+              <Navbar />
+              <Explore />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/homestays/:id"
+          element={
+            <>
+              <Navbar />
+              <HomestayDetails />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route path="/login" element={<Login />} />
+
+        <Route path="/register" element={<Register />} />
+
+        <Route
+          path="/unauthorized"
+          element={<Unauthorized />}
+        />
+
+        {/* ================= TRAVELER ================= */}
+
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={["traveler"]}
+            />
+          }
+        >
+          <Route
+            path="/dashboard"
+            element={
+              <>
+                <Navbar />
+                <TravelerDashboard />
+                <Footer />
+              </>
+            }
+          />
+
+          <Route
+  path="/smart-guide"
+  element={
+    <>
+      <Navbar />
+      <SmartGuide />
+      <Footer />
+    </>
+  }
+/>
+
+<Route
+  path="/personalized-guide"
+  element={
+    <>
+      <Navbar />
+      <PersonalizedGuide />
+      <Footer />
+    </>
+  }
+/>
+
+          <Route
+            path="/my-trips"
+            element={
+              <>
+                <Navbar />
+                <MyBookings />
+                <Footer />
+              </>
+            }
+          />
+
+          <Route
+            path="/booking/:id"
+            element={
+              <>
+                <Navbar />
+                <BookingConfirmation />
+                <Footer />
+              </>
+            }
+          />
+
+          <Route
+  path="/travel-guides"
+  element={
+    <>
+      <Navbar />
+      <TravelGuides />
+      <Footer />
+    </>
+  }
+/>
+
+<Route
+  path="/travel-guides/:id"
+  element={
+    <>
+      <Navbar />
+      <TravelGuideDetails />
+      <Footer />
+    </>
+  }
+/>
+
+<Route
+  path="/travel-assistant"
+  element={<TravelAssistant />}
+/>
+          
+        </Route>
+
+        <Route
+  element={
+    <ProtectedRoute
+      allowedRoles={[
+        "admin",
+      ]}
+    />
+  }
+>
+  <Route
+    path="/admin/guides"
+    element={
+      <>
+        <Navbar />
+        <AdminGuides />
+        <Footer />
+      </>
+    }
+  />
+</Route>
+
+        
+
+        {/* ================= HOST ================= */}
+
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={["host"]}
+            />
+          }
+        >
+          <Route
+            path="/host"
+            element={
+              <>
+                <Navbar />
+                <HostDashboard />
+                <Footer />
+              </>
+            }
+          />
+
+          <Route
+            path="/host/add-homestay"
+            element={
+              <>
+                <Navbar />
+                <AddHomestay />
+                <Footer />
+              </>
+            }
+          />
+
+          {/* NEW HOST BOOKINGS ROUTE */}
+          <Route
+            path="/host/bookings"
+            element={
+              <>
+                <Navbar />
+                <HostBookings />
+                <Footer />
+              </>
+            }
+          />
+        </Route>
+
+        {/* ================= ADMIN ================= */}
+
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={["admin"]}
+            />
+          }
+        >
+          <Route
+            path="/admin"
+            element={
+              <>
+                <Navbar />
+                <AdminDashboard />
+                <Footer />
+              </>
+            }
+          />
+
+          <Route
+            path="/admin/homestays"
+            element={
+              <>
+                <Navbar />
+                <AdminHomestays />
+                <Footer />
+              </>
+            }
+          />
+
+          <Route
+  path="/admin/reviews"
+  element={
+    <>
+      <Navbar />
+      <AdminReviews />
+      <Footer />
+    </>
+  }
+/>
+        </Route>
+
+      </Routes>
+    </BrowserRouter>
   );
 }
 
